@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melo School OS - Competitor Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            max-width: 210mm;
+            margin: 0 auto;
+            padding: 20mm;
+            background: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 15px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+        
+        .tagline {
+            font-size: 16px;
+            color: #64748b;
+            font-weight: 500;
+        }
+        
+        .comparison-section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: #2563eb;
+            margin-right: 10px;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .comparison-table th {
+            background: #f8fafc;
+            padding: 12px 8px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 14px;
+        }
+        
+        .comparison-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            vertical-align: top;
+        }
+        
+        .feature-name {
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .check {
+            color: #16a34a;
+            font-weight: 600;
+        }
+        
+        .partial {
+            color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .no {
+            color: #dc2626;
+            font-weight: 600;
+        }
+        
+        .pricing-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .pricing-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .pricing-card.premium {
+            border-color: #2563eb;
+            background: #f0f9ff;
+        }
+        
+        .tier-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+        
+        .tier-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+        
+        .tier-min {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+        
+        .tier-features {
+            font-size: 12px;
+            color: #475569;
+            text-align: left;
+        }
+        
+        .tier-features li {
+            margin-bottom: 5px;
+            list-style: none;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .tier-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #16a34a;
+            font-weight: bold;
+        }
+        
+        .advantages {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .advantages-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #166534;
+            margin-bottom: 12px;
+        }
+        
+        .advantages-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .advantage-item {
+            display: flex;
+            align-items: flex-start;
+            font-size: 14px;
+            color: #166534;
+        }
+        
+        .advantage-item::before {
+            content: '→';
+            margin-right: 8px;
+            font-weight: bold;
+        }
+        
+        .cta {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+        }
+        
+        .cta-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .cta-contact {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">Melo School OS</div>
+        <div class="tagline">Smart School Management for Nigerian Schools</div>
+    </div>
+    
+    <div class="comparison-section">
+        <h2 class="section-title">Feature Comparison</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th width="25%">Feature</th>
+                    <th width="35%">XPortal</th>
+                    <th width="40%">Melo School OS</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="feature-name">Student/Staff Records</td>
+                    <td class="check">✓ Available</td>
+                    <td class="check">✓ Comprehensive system</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Results & Report Cards</td>
+                    <td class="check">✓ Available</td>
+                    <td class="check">✓ Automated & customizable</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Attendance Tracking</td>
+                    <td class="check">✓ Available</td>
+                    <td class="check">✓ Multiple methods</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">CBT System</td>
+                    <td class="check">✓ Available</td>
+                    <td class="check">✓ Advanced with AI insights</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Parent/Student Portal</td>
+                    <td class="check">✓ Available</td>
+                    <td class="check">✓ Dedicated mobile-friendly app</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Lesson Planning</td>
+                    <td class="partial">Basic</td>
+                    <td class="check">✓ AI-assisted workflow</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Fees & Billing</td>
+                    <td class="check">✓ Available</td>
+                    <td class="check">✓ Comprehensive billing system</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">School Website</td>
+                    <td class="no">Not clear</td>
+                    <td class="check">✓ Custom branded website</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">AI Features</td>
+                    <td class="partial">"AI Powered"</td>
+                    <td class="check">✓ Real AI implementation</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Customization</td>
+                    <td class="no">Rigid system</td>
+                    <td class="check">✓ Adapts to your workflow</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Local Support</td>
+                    <td class="partial">Unknown</td>
+                    <td class="check">✓ Nigerian-based team</td>
+                </tr>
+                <tr>
+                    <td class="feature-name">Real School Testing</td>
+                    <td class="no">Unknown</td>
+                    <td class="check">✓ Already in production</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="comparison-section">
+        <h2 class="section-title">Pricing Tiers</h2>
+        <div class="pricing-section">
+            <div class="pricing-card">
+                <div class="tier-name">Starter</div>
+                <div class="tier-price">₦500/student</div>
+                <div class="tier-min">Min: ₦75k/term</div>
+                <ul class="tier-features">
+                    <li>Student records</li>
+                    <li>Results & report cards</li>
+                    <li>Attendance tracking</li>
+                    <li>Basic parent portal</li>
+                </ul>
+            </div>
+            <div class="pricing-card">
+                <div class="tier-name">Growth</div>
+                <div class="tier-price">₦1,000/student</div>
+                    <div class="tier-min">Min: ₦150k/term</div>
+                <ul class="tier-features">
+                    <li>Everything in Starter</li>
+                    <li>CBT system</li>
+                    <li>Fees & billing</li>
+                    <li>Analytics & reports</li>
+                    <li>Teacher tools</li>
+                </ul>
+            </div>
+            <div class="pricing-card premium">
+                <div class="tier-name">Premium</div>
+                <div class="tier-price">₦1,500/student</div>
+                <div class="tier-min">Min: ₦250k/term</div>
+                <ul class="tier-features">
+                    <li>Everything in Growth</li>
+                    <li>AI lesson planning</li>
+                    <li>Custom school website</li>
+                    <li>Priority support</li>
+                    <li>Onboarding training</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="comparison-section">
+        <h2 class="section-title">Why Choose Melo School OS?</h2>
+        <div class="advantages">
+            <div class="advantages-title">Your Competitive Advantages</div>
+            <div class="advantages-list">
+                <div class="advantage-item">AI-powered lesson planning</div>
+                <div class="advantage-item">Flexible workflow adaptation</div>
+                <div class="advantage-item">Local Nigerian support team</div>
+                <div class="advantage-item">Already tested in real schools</div>
+                <div class="advantage-item">Customizable to your needs</div>
+                <div class="advantage-item">Modern mobile-first design</div>
+                <div class="advantage-item">Comprehensive parent portal</div>
+                <div class="advantage-item">Scalable multi-tenant system</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="cta">
+        <div class="cta-text">Free Demo Available</div>
+        <div class="cta-contact">Contact us for a personalized demonstration</div>
+    </div>
+</body>
+</html>

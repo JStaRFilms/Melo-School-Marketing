@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Melo School OS — Sales One Pager</title>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Instrument+Serif:ital@0;1&display=swap");
+            :root {
+                --ivory: #fafaf8;
+                --paper: #f3f0ea;
+                --ink: #0a0a0a;
+                --stone: #1c1917;
+                --muted: #706a61;
+                --border: #e7e5e4;
+                --gold: #ca8a04;
+                --spruce: #143a2f;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            body {
+                margin: 0;
+                background: #d8d1c7;
+                color: var(--ink);
+                font-family: "DM Sans", system-ui, sans-serif;
+            }
+            .page {
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0 auto;
+                background: var(--ivory);
+                padding: 14mm;
+                position: relative;
+                overflow: hidden;
+            }
+            .page:before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background:
+                    radial-gradient(
+                        circle at 82% 3%,
+                        rgba(202, 138, 4, 0.16),
+                        transparent 25%
+                    ),
+                    radial-gradient(
+                        circle at 5% 35%,
+                        rgba(20, 58, 47, 0.11),
+                        transparent 30%
+                    );
+                pointer-events: none;
+            }
+            .content {
+                position: relative;
+                z-index: 1;
+            }
+            .top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 14px;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            .mark {
+                width: 44px;
+                height: 44px;
+                border-radius: 50%;
+                background: #050505;
+                display: grid;
+                place-items: center;
+                overflow: hidden;
+            }
+            .mark img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .brand h1 {
+                margin: 0;
+                font-size: 21px;
+                letter-spacing: -0.04em;
+            }
+            .tag {
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 0.14em;
+                font-weight: 800;
+                color: var(--muted);
+            }
+            .badge {
+                border: 1px solid var(--border);
+                border-radius: 999px;
+                padding: 9px 12px;
+                font-size: 11px;
+                font-weight: 800;
+                background: white;
+            }
+            .hero {
+                display: grid;
+                grid-template-columns: 1.02fr 0.98fr;
+                gap: 22px;
+                align-items: center;
+                padding: 24px 0 18px;
+            }
+            .kicker {
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 0.14em;
+                font-weight: 800;
+                color: var(--gold);
+                margin-bottom: 10px;
+            }
+            .hero h2 {
+                font-family: "Instrument Serif", Georgia, serif;
+                font-weight: 400;
+                font-size: 54px;
+                line-height: 0.9;
+                letter-spacing: -0.07em;
+                margin: 0;
+            }
+            .hero h2 em {
+                font-style: italic;
+            }
+            .hero p {
+                font-size: 15px;
+                color: var(--muted);
+                line-height: 1.55;
+                margin: 16px 0 0;
+            }
+            .device {
+                border-radius: 28px;
+                background: linear-gradient(145deg, #0b0b0b, #1c1917);
+                padding: 10px;
+                box-shadow: 0 24px 70px rgba(10, 10, 10, 0.2);
+            }
+            .device img {
+                width: 100%;
+                display: block;
+                border-radius: 20px;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .card {
+                background: rgba(255, 255, 255, 0.72);
+                border: 1px solid var(--border);
+                border-radius: 20px;
+                padding: 16px;
+            }
+            .card.dark {
+                background: var(--stone);
+                color: var(--ivory);
+                border-color: var(--stone);
+            }
+            .card h3 {
+                margin: 0 0 8px;
+                font-size: 15px;
+                letter-spacing: -0.03em;
+            }
+            .card p,
+            .card li {
+                font-size: 11.5px;
+                line-height: 1.45;
+                color: var(--muted);
+                margin: 0;
+            }
+            .card.dark p,
+            .card.dark li {
+                color: rgba(250, 250, 248, 0.72);
+            }
+            ul {
+                padding: 0;
+                margin: 0;
+                list-style: none;
+            }
+            .ticks li {
+                display: flex;
+                gap: 8px;
+                margin: 7px 0;
+            }
+            .ticks li:before {
+                content: "✓";
+                color: var(--gold);
+                font-weight: 900;
+            }
+            .section {
+                margin-top: 14px;
+            }
+            .section-head {
+                display: flex;
+                justify-content: space-between;
+                gap: 18px;
+                align-items: end;
+                margin-bottom: 10px;
+            }
+            .section h2 {
+                font-size: 20px;
+                margin: 0;
+                letter-spacing: -0.05em;
+            }
+            .compare {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+            .price {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            .price .card {
+                padding: 14px;
+            }
+            .amount {
+                font-size: 25px;
+                font-weight: 900;
+                letter-spacing: -0.07em;
+            }
+            .amount small {
+                font-size: 10px;
+                color: var(--muted);
+                font-weight: 800;
+            }
+            .min {
+                font-size: 10px;
+                font-weight: 800;
+                color: var(--gold);
+                margin: 3px 0 9px;
+            }
+            .footer {
+                margin-top: 16px;
+                padding: 16px;
+                border-radius: 24px;
+                background: #080808;
+                color: var(--ivory);
+                display: grid;
+                grid-template-columns: 1.2fr 0.8fr;
+                gap: 16px;
+                align-items: center;
+            }
+            .footer h2 {
+                font-family: "Instrument Serif", Georgia, serif;
+                font-weight: 400;
+                font-size: 31px;
+                line-height: 0.95;
+                letter-spacing: -0.055em;
+                margin: 0;
+            }
+            .footer p {
+                font-size: 12px;
+                color: rgba(250, 250, 248, 0.7);
+                margin: 8px 0 0;
+            }
+            .cta {
+                background: var(--gold);
+                color: #090909;
+                border-radius: 999px;
+                padding: 13px 16px;
+                text-align: center;
+                font-weight: 900;
+                font-size: 13px;
+            }
+            .note {
+                font-size: 9px;
+                color: var(--muted);
+                margin-top: 8px;
+            }
+            @media print {
+                body {
+                    background: white;
+                }
+                .page {
+                    margin: 0;
+                    box-shadow: none;
+                }
+                @page {
+                    size: A4;
+                    margin: 0;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main class="page">
+            <div class="content">
+                <header class="top">
+                    <div class="brand">
+                        <div class="mark">
+                            <img
+                                src="melo-gold-monogram-logo.png"
+                                alt="Melo mark"
+                            />
+                        </div>
+                        <div>
+                            <h1>Melo School OS</h1>
+                            <div class="tag">
+                                Smart school management for Nigerian schools
+                            </div>
+                        </div>
+                    </div>
+                    <div class="badge">Free demo available</div>
+                </header>
+
+                <section class="hero">
+                    <div>
+                        <div class="kicker">
+                            Run your school with absolute clarity
+                        </div>
+                        <h2>
+                            School operations, <em>beautifully</em> controlled.
+                        </h2>
+                        <p>
+                            Melo brings academics, results, billing, parent
+                            access, teacher workflows, and school websites into
+                            one premium operating system with local onboarding
+                            support so the school actually uses it.
+                        </p>
+                    </div>
+                    <div class="device">
+                        <img
+                            src="melo-ivory-device-mockups.png"
+                            alt="Melo dashboard mockups"
+                        />
+                    </div>
+                </section>
+
+                <section class="grid">
+                    <article class="card dark">
+                        <h3>Core modules</h3>
+                        <ul class="ticks">
+                            <li>Student and staff records</li>
+                            <li>Classes, subjects, sessions and terms</li>
+                            <li>Results entry and report cards</li>
+                            <li>Fees, invoices and payment visibility</li>
+                            <li>Parent/student portal</li>
+                            <li>Teacher workspace and planning tools</li>
+                        </ul>
+                    </article>
+                    <article class="card">
+                        <h3>Why school owners care</h3>
+                        <ul class="ticks">
+                            <li>Less spreadsheet chaos</li>
+                            <li>Clearer fee follow-up</li>
+                            <li>Better parent confidence</li>
+                            <li>Cleaner report-card workflow</li>
+                            <li>Premium school image</li>
+                            <li>Local setup and support</li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section class="section">
+                    <div class="section-head">
+                        <h2>Competitive stance</h2>
+                        <div class="tag">
+                            Feature parity is not enough. Implementation wins.
+                        </div>
+                    </div>
+                    <div class="compare">
+                        <article class="card">
+                            <h3>Typical school software</h3>
+                            <p>
+                                Basic records, results, attendance, CBT claims,
+                                and generic “AI powered” messaging. Often rigid:
+                                the school must bend around the software.
+                            </p>
+                        </article>
+                        <article class="card dark">
+                            <h3>Melo advantage</h3>
+                            <p>
+                                Flexible setup around the school’s workflow,
+                                separate admin/teacher/parent experiences,
+                                AI-assisted teacher planning, public school-site
+                                layer, and hands-on onboarding.
+                            </p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <div class="section-head">
+                        <h2>Pricing guide</h2>
+                        <div class="tag">
+                            Final quote depends on modules + onboarding
+                        </div>
+                    </div>
+                    <div class="price">
+                        <article class="card">
+                            <h3>Starter</h3>
+                            <div class="amount">
+                                ₦500 <small>/student/term</small>
+                            </div>
+                            <div class="min">Minimum ₦75k/term</div>
+                            <p>
+                                Records, results, attendance, basic parent
+                                access.
+                            </p>
+                        </article>
+                        <article class="card dark">
+                            <h3>Growth</h3>
+                            <div class="amount">
+                                ₦1,000 <small>/student/term</small>
+                            </div>
+                            <div class="min">Minimum ₦150k/term</div>
+                            <p>
+                                Starter + billing, CBT/assessments, analytics,
+                                stronger teacher workflows.
+                            </p>
+                        </article>
+                        <article class="card">
+                            <h3>Premium</h3>
+                            <div class="amount">
+                                ₦1,500 <small>/student/term</small>
+                            </div>
+                            <div class="min">Minimum ₦250k/term</div>
+                            <p>
+                                Growth + AI planning, custom website, priority
+                                support, deeper onboarding.
+                            </p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="section grid">
+                    <article class="card">
+                        <h3>Onboarding promise</h3>
+                        <p>
+                            3–5 working days structured setup support: data
+                            collection, students/classes/subjects, grading, fee
+                            structure, users, and staff training. Bigger schools
+                            can choose premium on-site onboarding.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>Best next step</h3>
+                        <p>
+                            Book a 20-minute personalized demo using your actual
+                            school structure. We map your workflow first, then
+                            recommend the right modules and pricing tier.
+                        </p>
+                    </article>
+                </section>
+
+                <footer class="footer">
+                    <div>
+                        <h2>Upgrade the way your school feels to parents.</h2>
+                        <p>
+                            Already tested in an active school environment.
+                            Built for practical Nigerian school operations not
+                            demo-day theatre.
+                        </p>
+                    </div>
+                    <div class="cta">Book a personalized demo</div>
+                </footer>
+                <!--<div class="note">Draft sales material. Claims should be adjusted to match the exact modules enabled for each school before distribution.</div>-->
+            </div>
+        </main>
+    </body>
+</html>
